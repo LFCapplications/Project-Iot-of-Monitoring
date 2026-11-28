@@ -1,0 +1,168 @@
+package com.labs_cefet.applaboratorio
+
+import android.graphics.Color
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import android.widget.TextView
+import com.labs_cefet.applaboratorio.service.EventHubConsomerService
+import com.labs_cefet.applaboratorio.viewmodels.MyDashboardViewModel
+import com.labs_cefet.applaboratorio.R
+import androidx.lifecycle.ViewModelProvider
+import com.github.mikephil.charting.charts.LineChart
+import com.github.mikephil.charting.data.Entry
+import com.github.mikephil.charting.data.LineData
+import com.github.mikephil.charting.data.LineDataSet
+import com.github.mikephil.charting.components.XAxis
+import kotlinx.coroutines.Dispatchers
+import com.github.mikephil.charting.formatter.ValueFormatter
+
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var viewModel: MyDashboardViewModel
+    private lateinit var eventHubService: EventHubConsomerService
+    private lateinit var tvTemperatura: TextView
+    private lateinit var tvUmidade: TextView
+
+    //val umidadeGraf = mutableListOf<Entry>()
+    //val temperaturaGraf = mutableListOf<Entry>()
+    //var index2 = 0
+
+    // lateinit var chart: LineChart
+    //private lateinit var tempDataSet: LineDataSet
+    //private var index1 = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_main)
+
+        // 1. Busca views
+        //chart = findViewById(R.id.lineChart)
+        tvTemperatura = findViewById(R.id.visualizer_temp)
+        tvUmidade = findViewById(R.id.visualizer_umid)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // 2. Inicializa ViewModel e Service
+        viewModel = ViewModelProvider(owner = this).get(MyDashboardViewModel::class.java)
+        eventHubService = EventHubConsomerService()
+
+        // 3. Inicia conexão em background
+        lifecycleScope.launch(Dispatchers.IO) {
+            eventHubService.startListening { message ->
+                viewModel.parseMessage(message)
+            }
+        }
+
+        // 4. Observers — só atualizam as TextViews
+        viewModel.visualizer_temp.observe(this) { temp ->
+            if (temp == null || temp.isNaN()) return@observe
+            tvTemperatura.text = "Temperatura: $temp°C"
+        }
+
+        viewModel.visualizer_umid.observe(this) { umid ->
+            tvUmidade.text = "Umidade: $umid%"
+        }
+
+        /*
+        // 3. Configura o dataset — lista vazia, sem atribuir ao gráfico ainda
+        tempDataSet = LineDataSet(mutableListOf(), "Temperatura (°C)").apply {
+            color = Color.RED
+            setCircleColor(Color.RED)
+            lineWidth = 2f
+            setDrawValues(false)
+            circleRadius = 3f
+        }
+
+        // 4. Configura visual do gráfico
+        chart.apply {
+            setTouchEnabled(true)
+            isDragEnabled = true
+            setScaleEnabled(true)
+            setPinchZoom(true)
+            description.isEnabled = false
+
+            xAxis.apply {
+                position = XAxis.XAxisPosition.BOTTOM
+                setDrawGridLines(true)
+                granularity = 1f
+                valueFormatter = object : ValueFormatter() {
+                    override fun getFormattedValue(value: Float): String {
+                        return "${value.toInt()}s"
+                    }
+                }
+            }
+
+            axisLeft.apply {
+                axisMinimum = 15f  // ajusta pro mínimo real do seu sensor
+                axisMaximum = 40f  // ajusta pro máximo real do seu sensor
+                granularity = 1f
+                valueFormatter = object : ValueFormatter() {
+                    override fun getFormattedValue(value: Float): String {
+                        return "${value.toInt()}°C"
+                    }
+                }
+            }
+
+            axisRight.isEnabled = false
+        }
+
+        // 5. Inicia conexão em background
+        lifecycleScope.launch(Dispatchers.IO) {
+            eventHubService.startListening { message ->
+                viewModel.parseMessage(message)
+            }
+        }
+
+        // 6. Observer — atualiza gráfico e TextView
+        viewModel.visualizer_temp.observe(this) { temp ->
+            if (temp == null || temp.isNaN()) return@observe
+
+            tvTemperatura.text = "Temperatura: $temp°C"
+
+            val novaEntrada = Entry(index1.toFloat(), temp.toFloat())
+            index1++
+            tempDataSet.addEntry(novaEntrada)
+
+            android.util.Log.d("GRAFICO", "Entradas: ${tempDataSet.entryCount}, index: $index1")
+
+            // Primeira entrada: cria o LineData e atribui ao gráfico
+            if (chart.data == null) {
+                chart.data = LineData(tempDataSet)
+            }
+
+            if (tempDataSet.entryCount < 2) return@observe
+
+            runOnUiThread {
+                tempDataSet.notifyDataSetChanged()
+                chart.data.notifyDataChanged()
+                chart.setVisibleXRangeMaximum(20f)
+                chart.moveViewToX(tempDataSet.entryCount.toFloat())
+                chart.invalidate()
+            }
+        }
+        viewModel.visualizer_umid.observe(this) { umid ->
+            tvUmidade.text = "Umidade: $umid%"
+
+            /* val novaEntrada = Entry (index2.toFloat() , umid.toFloat())
+            umidadeGraf.add(novaEntrada)
+
+            index2++
+            humDataSet.notifyDataSetChanged()
+            chart.data.notifyDataChanged()
+            chart.invalidate()
+            */
+        }
+        */
+    }
+}
