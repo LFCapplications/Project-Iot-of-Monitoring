@@ -20,6 +20,9 @@ import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.components.XAxis
 import kotlinx.coroutines.Dispatchers
 import com.github.mikephil.charting.formatter.ValueFormatter
+import android.animation.ObjectAnimator
+import android.view.View
+import kotlinx.coroutines.delay
 
 
 class MainActivity : AppCompatActivity() {
@@ -29,21 +32,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvTemperatura: TextView
     private lateinit var tvUmidade: TextView
 
-    //val umidadeGraf = mutableListOf<Entry>()
-    //val temperaturaGraf = mutableListOf<Entry>()
-    //var index2 = 0
+    private fun showMainscreen () {
 
-    // lateinit var chart: LineChart
-    //private lateinit var tempDataSet: LineDataSet
-    //private var index1 = 0
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        // 1. Busca views
-        //chart = findViewById(R.id.lineChart)
         tvTemperatura = findViewById(R.id.visualizer_temp)
         tvUmidade = findViewById(R.id.visualizer_umid)
 
@@ -53,16 +45,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // 2. Inicializa ViewModel e Service
-        viewModel = ViewModelProvider(owner = this).get(MyDashboardViewModel::class.java)
-        eventHubService = EventHubConsomerService()
 
-        // 3. Inicia conexão em background
-        lifecycleScope.launch(Dispatchers.IO) {
-            eventHubService.startListening { message ->
-                viewModel.parseMessage(message)
-            }
-        }
 
         // 4. Observers — só atualizam as TextViews
         viewModel.visualizer_temp.observe(this) { temp ->
@@ -73,6 +56,54 @@ class MainActivity : AppCompatActivity() {
         viewModel.visualizer_umid.observe(this) { umid ->
             tvUmidade.text = "Umidade: $umid%"
         }
+
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        // 1. Inicializa a tela de carregamento
+        setContentView(R.layout.loading_screen)
+        val glow = findViewById<View>(R.id.loadingGlow)
+
+        ObjectAnimator.ofFloat(glow, View.ALPHA, 0.15f, 1f).apply {
+            duration = 800
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+            start()
+        }
+
+        // 2. Inicializa ViewModel e Service
+        viewModel = ViewModelProvider(owner = this).get(MyDashboardViewModel::class.java)
+        eventHubService = EventHubConsomerService()
+
+        // 3. Inicia conexão em background
+        lifecycleScope.launch {
+            eventHubService.startListening(
+                onMessageReceived = { message ->
+                    viewModel.parseMessage(message)
+                },
+                onConnected = {
+                    runOnUiThread {
+                        findViewById<TextView>(R.id.textloading).text =
+                            "Conexão realizada com sucesso!"
+
+                        lifecycleScope.launch {
+                            delay(1500)
+                            showMainscreen()
+                        }
+                    }
+                }
+            )
+        }
+
+
+
+
+            // 5. Busca views
+            //chart = findViewById(R.id.lineChart)
+
+
 
         /*
         // 3. Configura o dataset — lista vazia, sem atribuir ao gráfico ainda
