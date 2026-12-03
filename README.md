@@ -10,3 +10,4 @@ A second machine assigns the Topics "Temperature" and "Umidity" and send this da
 for the Event Hub. This service is the responsible to notify users of updates via App mobile, using an endpoint that allows you to connect Azure to App. In the app, the single requeriment to 
 see the data in real time is a connection with wifi.
 
+  Since I am no longer a student at CEFET-MG (now Universidade Federal de Ciência e Inovação de Minas Gerais), this project has undergone a few changes. The Azure account used by the project has been changed, and some improvements have also been made to the application. These updates are intended to keep the project maintained and working properly.
