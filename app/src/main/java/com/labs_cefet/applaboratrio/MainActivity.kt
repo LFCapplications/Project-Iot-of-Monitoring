@@ -23,7 +23,9 @@ import com.github.mikephil.charting.formatter.ValueFormatter
 import android.animation.ObjectAnimator
 import android.view.View
 import kotlinx.coroutines.delay
-
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -32,9 +34,22 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvTemperatura: TextView
     private lateinit var tvUmidade: TextView
 
+
+
+
     private fun showMainscreen () {
 
         setContentView(R.layout.activity_main)
+
+        val tvData = findViewById<TextView>(R.id.tvDatNow)
+        tvData.text = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+
+
+
+    }
+
+    private fun showscreen () {
+        setContentView(R.layout.screen2)
 
         tvTemperatura = findViewById(R.id.visualizer_temp)
         tvUmidade = findViewById(R.id.visualizer_umid)
@@ -58,6 +73,7 @@ class MainActivity : AppCompatActivity() {
         }
 
     }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
