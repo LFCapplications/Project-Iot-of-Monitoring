@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import android.widget.Button
 import android.widget.TextView
 import com.labs_cefet.applaboratorio.service.EventHubConsomerService
 import com.labs_cefet.applaboratorio.viewmodels.MyDashboardViewModel
@@ -43,6 +44,10 @@ class MainActivity : AppCompatActivity() {
 
         val tvData = findViewById<TextView>(R.id.tvDatNow)
         tvData.text = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+
+        findViewById<Button>(R.id.buttonLab314D).setOnClickListener {
+            showscreen()
+        }
 
 
 
