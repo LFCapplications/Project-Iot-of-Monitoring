@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val tvData = findViewById<TextView>(R.id.tvDatNow)
-        tvData.text = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+        tvData.text = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault()).format(Date())
 
         findViewById<Button>(R.id.buttonLab314D).setOnClickListener {
             showscreen()

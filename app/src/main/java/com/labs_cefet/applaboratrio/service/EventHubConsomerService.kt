@@ -12,7 +12,7 @@ import java.time.Duration
 
 class EventHubConsomerService {
 
-    private val conectionstring = "Endpoint key"
+    private val conectionstring = ""
     private val eventhubname = "sensores"
     private val consumerGroup = EventHubClientBuilder.DEFAULT_CONSUMER_GROUP_NAME
     var conexao: Boolean = false
