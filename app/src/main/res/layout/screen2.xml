@@ -31,7 +31,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardview"
             android:layout_width="220dp"
-            android:layout_height="90dp"
+            android:layout_height="100dp"
             app:cardCornerRadius="40dp"
             app:cardElevation="6dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -62,30 +62,30 @@
     <LinearLayout
         android:id="@+id/linear2"
         android:layout_width="412dp"
-        android:layout_height="299dp"
+        android:layout_height="220dp"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/linear1">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardview2"
-            android:layout_width="210dp"
-            android:layout_height="95dp"
+            android:layout_width="195dp"
+            android:layout_height="80dp"
             android:layout_marginLeft="5dp"
             android:layout_marginTop="25dp"
             app:cardCornerRadius="40dp"
             app:cardElevation="6dp">
 
             <ImageView
-                android:layout_width="210dp"
-                android:layout_height="95dp"
+                android:layout_width="195dp"
+                android:layout_height="80dp"
                 android:contentDescription="@null"
                 android:scaleType="centerCrop"
                 android:src="@drawable/bg_moderno" />
 
             <LinearLayout
-                android:layout_width="210dp"
-                android:layout_height="95dp"
+                android:layout_width="195dp"
+                android:layout_height="80dp"
                 android:orientation="horizontal">
 
                 <ImageView
@@ -130,7 +130,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/cardview3"
             android:layout_width="210dp"
-            android:layout_height="95dp"
+            android:layout_height="80dp"
             android:layout_marginLeft="5dp"
             android:layout_marginTop="25dp"
             app:cardCornerRadius="40dp"
@@ -169,6 +169,74 @@
         </androidx.cardview.widget.CardView>
 
 
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linear3"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#2F3640"
+        android:orientation="vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/linear2"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/msg"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_chat_input"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <EditText
+                android:id="@+id/messageInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:gravity="top|start"
+                android:hint="Envie uma mensagem"
+                android:inputType="textMultiLine"
+                android:maxLines="4"
+                android:minHeight="56dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/attachButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="#4285F4"
+                    android:textColor="@color/white">
+
+
+                </Button>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/sendButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="Enviar"
+                    app:backgroundTint="#4285F4" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
