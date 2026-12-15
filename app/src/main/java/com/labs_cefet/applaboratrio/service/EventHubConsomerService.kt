@@ -15,7 +15,9 @@ class EventHubConsomerService {
     private val conectionstring = ""
     private val eventhubname = "sensores"
     private val consumerGroup = EventHubClientBuilder.DEFAULT_CONSUMER_GROUP_NAME
-    var conexao: Boolean = false
+    var conexao: Boolean = true
+
+
 
     suspend fun startListening(onMessageReceived: (String) -> Unit, onConnected: () -> Unit) = withContext(Dispatchers.IO) {
         val consumer = EventHubClientBuilder()

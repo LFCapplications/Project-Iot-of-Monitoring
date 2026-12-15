@@ -1,6 +1,5 @@
 package com.labs_cefet.applaboratorio
 
-import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -12,15 +11,7 @@ import android.widget.Button
 import android.widget.TextView
 import com.labs_cefet.applaboratorio.service.EventHubConsomerService
 import com.labs_cefet.applaboratorio.viewmodels.MyDashboardViewModel
-import com.labs_cefet.applaboratorio.R
 import androidx.lifecycle.ViewModelProvider
-import com.github.mikephil.charting.charts.LineChart
-import com.github.mikephil.charting.data.Entry
-import com.github.mikephil.charting.data.LineData
-import com.github.mikephil.charting.data.LineDataSet
-import com.github.mikephil.charting.components.XAxis
-import kotlinx.coroutines.Dispatchers
-import com.github.mikephil.charting.formatter.ValueFormatter
 import android.animation.ObjectAnimator
 import android.view.View
 import kotlinx.coroutines.delay
@@ -40,7 +31,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showMainscreen () {
 
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.initial_fragment)
 
         val tvData = findViewById<TextView>(R.id.tvDatNow)
         tvData.text = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault()).format(Date())
@@ -48,6 +39,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.buttonLab314D).setOnClickListener {
             showscreen()
         }
+
 
 
 
