@@ -35,14 +35,11 @@ class MainActivity : AppCompatActivity() {
 
         val tvData = findViewById<TextView>(R.id.tvDatNow)
         tvData.text = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault()).format(Date())
-
-        findViewById<Button>(R.id.buttonLab314D).setOnClickListener {
-            showscreen()
+        findViewById<Button>(R.id.buttonLab314D)?.setOnClickListener {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, Lab314Fregment())
+                .commit()
         }
-
-
-
-
     }
 
     private fun showscreen () {
@@ -56,9 +53,6 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-
-
         // 4. Observers — só atualizam as TextViews
         viewModel.visualizer_temp.observe(this) { temp ->
             if (temp == null || temp.isNaN()) return@observe
