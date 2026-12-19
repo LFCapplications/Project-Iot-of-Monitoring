@@ -18,6 +18,7 @@ import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import fragments.lab314_Fragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -37,7 +38,8 @@ class MainActivity : AppCompatActivity() {
         tvData.text = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault()).format(Date())
         findViewById<Button>(R.id.buttonLab314D)?.setOnClickListener {
             supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, Lab314Fregment())
+                .replace(R.id.contraintmain, lab314_Fragment())
+                .addToBackStack(null)
                 .commit()
         }
     }
