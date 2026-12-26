@@ -15,11 +15,21 @@ class EventHubConsomerService {
     private val conectionstring = ""
     private val eventhubname = "sensores"
     private val consumerGroup = EventHubClientBuilder.DEFAULT_CONSUMER_GROUP_NAME
-    var conexao: Boolean = true
+    var conexao: Boolean = false
+    var isOffline: Boolean = false
 
 
 
-    suspend fun startListening(onMessageReceived: (String) -> Unit, onConnected: () -> Unit) = withContext(Dispatchers.IO) {
+    suspend fun startListening(onMessageReceived: (String) -> Unit, onConnected: () -> Unit, onError: (String) -> Unit) = withContext(Dispatchers.IO) {
+
+        if (conectionstring.isEmpty())
+        {
+            Log.e("EventHubDebug", "Conexão n foi possível, entrando modo offline")
+            onError("ConnectionString ausente, entrando em modo offline...")
+            isOffline = true
+            return@withContext
+        }
+
         val consumer = EventHubClientBuilder()
             .connectionString(conectionstring, eventhubname)
             .consumerGroup(consumerGroup)

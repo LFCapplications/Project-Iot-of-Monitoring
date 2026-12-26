@@ -36,7 +36,7 @@
 
     <TextView
         android:layout_width="300dp"
-        android:layout_height="25dp"
+        android:layout_height="50dp"
         android:id="@+id/textloading"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

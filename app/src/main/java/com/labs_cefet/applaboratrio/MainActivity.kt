@@ -19,6 +19,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import fragments.lab314_Fragment
+import android.util.Log
+import android.graphics.Color
 
 class MainActivity : AppCompatActivity() {
 
@@ -33,12 +35,22 @@ class MainActivity : AppCompatActivity() {
     private fun showMainscreen () {
 
         setContentView(R.layout.initial_fragment)
+    findViewById<Button>(R.id.btnVoltar).visibility = View.GONE
+        val tvStatusConexao = findViewById<TextView>(R.id.tvConnectionStatus)
+
+        if (eventHubService.conexao){tvStatusConexao?.text="● Connected"
+            tvStatusConexao?.setTextColor(Color.parseColor("#00FF87"))}
+        else {tvStatusConexao?.text="● Offline"
+            tvStatusConexao?.setTextColor(Color.parseColor("#FF3B30"))
+        }
 
         val tvData = findViewById<TextView>(R.id.tvDatNow)
         tvData.text = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault()).format(Date())
         findViewById<Button>(R.id.buttonLab314D)?.setOnClickListener {
+            Log.d("ActionSystem","Botao 314 foi apertado")
             supportFragmentManager.beginTransaction()
                 .replace(R.id.contraintmain, lab314_Fragment())
+
                 .addToBackStack(null)
                 .commit()
         }
@@ -102,7 +114,20 @@ class MainActivity : AppCompatActivity() {
                             showMainscreen()
                         }
                     }
+                },
+                onError = { messageError ->
+                    runOnUiThread {
+                    findViewById<TextView>(R.id.textloading).text = "Conexão n foi estabelecida. Modo Offline"
+
+                        lifecycleScope.launch {
+                            delay(1500)
+                            showMainscreen()
+                        }
+
+                    }
                 }
+
+
             )
         }
 
